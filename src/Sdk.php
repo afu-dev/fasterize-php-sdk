@@ -13,7 +13,6 @@ use AFU\FasterizeSdk\Plugins\FasterizeAuthorizationByConfigId;
 use Http\Client\Common\HttpMethodsClientInterface;
 use Http\Client\Common\Plugin\BaseUriPlugin;
 use Http\Client\Common\Plugin\HeaderDefaultsPlugin;
-use Http\Discovery\Psr17FactoryDiscovery;
 use Psr\Http\Message\UriInterface;
 
 final class Sdk
@@ -55,7 +54,7 @@ final class Sdk
      */
     public function uri(string $path, array $query = []): UriInterface
     {
-        return Psr17FactoryDiscovery::findUriFactory()->createUri($path)->withQuery(http_build_query($query));
+        return $this->options->getUriFactory()->createUri($path)->withQuery(http_build_query($query));
     }
 
     public function trafficLimiter(): TrafficLimiter
