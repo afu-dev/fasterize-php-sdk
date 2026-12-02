@@ -5,6 +5,8 @@ declare(strict_types=1);
 namespace AFU\FasterizeSdk;
 
 use AFU\FasterizeSdk\Endpoints\CachePurge;
+use AFU\FasterizeSdk\Endpoints\Websites;
+use AFU\FasterizeSdk\Endpoints\WebsitesStatus;
 use AFU\FasterizeSdk\Endpoints\Targets;
 use AFU\FasterizeSdk\Endpoints\TrafficLimiter;
 use AFU\FasterizeSdk\Plugins\FasterizeAuthorizationByConfigId;
@@ -69,5 +71,15 @@ final class Sdk
     public function cachePurge(): CachePurge
     {
         return new CachePurge($this);
+    }
+
+    public function websites(): Websites
+    {
+        return new Websites($this);
+    }
+
+    public function websitesStatus(): WebsitesStatus
+    {
+        return new WebsitesStatus($this);
     }
 }
